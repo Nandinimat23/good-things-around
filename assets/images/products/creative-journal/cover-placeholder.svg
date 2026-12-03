@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Placeholder cover for the Creative Journal">
+<rect width="800" height="1000" fill="#F4EFE5"/>
+<rect x="110" y="90" width="560" height="820" rx="28" fill="#454B3D"/>
+<rect x="640" y="430" width="90" height="110" rx="45" fill="#454B3D" opacity=".85"/>
+<circle cx="690" cy="485" r="18" fill="#EBCF83"/>
+<rect x="170" y="250" width="440" height="220" rx="6" fill="#F4EFE5" transform="rotate(-2 390 360)"/>
+<rect x="190" y="230" width="120" height="26" fill="#D9A9A0" opacity=".85" transform="rotate(-8 250 243)"/>
+<text x="390" y="350" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="54" fill="#454B3D">Creative</text>
+<text x="390" y="410" text-anchor="middle" font-family="Georgia, serif" font-size="26" letter-spacing="8" fill="#C77F62">JOURNAL</text>
+<g transform="translate(560 190)" fill="#EBCF83"><path d="M0,-14 C2,-4 4,-2 14,0 C4,2 2,4 0,14 C-2,4 -4,2 -14,0 C-4,-2 -2,-4 0,-14Z"/></g>
+<g transform="translate(220 640) scale(1.6)"><g fill='none' stroke='#F4EFE5' stroke-width='2.5' stroke-linecap='round'><circle r='5'/><path d='M0,-7 C-8,-20 8,-20 0,-7 M7,0 C20,-8 20,8 7,0 M0,7 C8,20 -8,20 0,7 M-7,0 C-20,8 -20,-8 -7,0'/></g></g>
+<g transform="translate(540 700) scale(1.1)"><g fill='none' stroke='#F4EFE5' stroke-width='2.5' stroke-linecap='round'><circle r='5'/><path d='M0,-7 C-8,-20 8,-20 0,-7 M7,0 C20,-8 20,8 7,0 M0,7 C8,20 -8,20 0,7 M-7,0 C-20,8 -20,-8 -7,0'/></g></g>
+<rect x="220" y="780" width="340" height="56" rx="28" fill="#F4EFE5" stroke="#454B3D" stroke-dasharray="6 6" stroke-width="2"/>
+<text x="390" y="816" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#454B3D">PLACEHOLDER COVER</text>
+</svg>

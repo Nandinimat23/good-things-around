@@ -1,0 +1,135 @@
+/*
+ * Good Things Around: shared site code
+ * Navigation, product data loading and product cards.
+ * All paths are relative, so the site works at username.github.io/repo-name/.
+ */
+(function () {
+  "use strict";
+
+  var config = window.GTA_CONFIG || {};
+  var GTA = (window.GTA = window.GTA || {});
+  var DOODLES = "assets/images/doodles.svg";
+
+  function esc(str) {
+    return String(str == null ? "" : str).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function icon(name, cls) {
+    return '<svg class="' + (cls || "icon") + '" aria-hidden="true" focusable="false"><use href="' + DOODLES + "#" + name + '"></use></svg>';
+  }
+
+  // ---- Product data -------------------------------------------------------
+  var dataPromise;
+  function loadProducts() {
+    if (!dataPromise) {
+      dataPromise = fetch("data/products.json", { cache: "no-cache" })
+        .then(function (r) {
+          if (!r.ok) throw new Error("Could not load products (" + r.status + ")");
+          return r.json();
+        })
+        .then(function (data) {
+          data.categories = data.categories || [];
+          data.products = (data.products || []).filter(function (p) { return p && p.id && p.hidden !== true; });
+          data.categoryName = function (id) {
+            var c = data.categories.find(function (c) { return c.id === id; });
+            return c ? c.name : id;
+          };
+          return data;
+        });
+    }
+    return dataPromise;
+  }
+
+  function productUrl(p) { return "product.html?id=" + encodeURIComponent(p.id); }
+
+  function priceLabel(p) { return p.free ? "Free" : (p.price ? esc(p.price) : "Coming soon"); }
+
+  function card(p, data, opts) {
+    opts = opts || {};
+    var tilt = ["tilt-a", "tilt-b", "tilt-c"][Math.abs(hash(p.id)) % 3];
+    return (
+      '<article class="card ' + tilt + '">' +
+        '<a class="card-link" href="' + productUrl(p) + '">' +
+          '<div class="card-cover">' +
+            '<span class="tape" aria-hidden="true"></span>' +
+            '<img src="' + esc(p.cover) + '" alt="' + esc(p.coverAlt || p.name + " cover") + '" loading="' + (opts.eager ? "eager" : "lazy") + '" width="800" height="1000">' +
+            (p.placeholder ? '<span class="badge badge-soon">Coming soon</span>' : "") +
+          "</div>" +
+          '<div class="card-body">' +
+            '<p class="card-cat">' + esc(data.categoryName(p.category)) + "</p>" +
+            '<h3 class="card-title">' + esc(p.name) + "</h3>" +
+            '<p class="card-desc">' + esc(p.shortDescription) + "</p>" +
+            '<p class="card-meta"><span class="price">' + priceLabel(p) + "</span>" +
+            '<span class="card-cta">' + (p.placeholder ? "Take a peek" : "Preview &amp; download") + " &rarr;</span></p>" +
+          "</div>" +
+        "</a>" +
+      "</article>"
+    );
+  }
+
+  function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; }
+
+  // ---- Navigation -------------------------------------------------------
+  function initNav() {
+    var toggle = document.querySelector(".nav-toggle");
+    var menu = document.getElementById("site-menu");
+    if (toggle && menu) {
+      toggle.addEventListener("click", function () {
+        var open = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", String(!open));
+        document.body.classList.toggle("menu-open", !open);
+      });
+      menu.addEventListener("click", function (e) {
+        if (e.target.closest("a")) { toggle.setAttribute("aria-expanded", "false"); document.body.classList.remove("menu-open"); }
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+          toggle.setAttribute("aria-expanded", "false"); document.body.classList.remove("menu-open"); toggle.focus();
+        }
+      });
+    }
+    // Highlight the current page.
+    var page = document.body.getAttribute("data-page");
+    document.querySelectorAll("[data-nav]").forEach(function (a) {
+      if (a.getAttribute("data-nav") === page) a.setAttribute("aria-current", "page");
+    });
+  }
+
+  // ---- Instagram + contact links from config.js --------------------------
+  function initConfigLinks() {
+    var handle = String(config.instagramHandle || "").replace(/^@/, "");
+    var url = handle ? "https://www.instagram.com/" + encodeURIComponent(handle) + "/" : "https://www.instagram.com/";
+    document.querySelectorAll("[data-instagram-link]").forEach(function (a) {
+      a.href = url; a.target = "_blank"; a.rel = "noopener";
+    });
+    document.querySelectorAll("[data-instagram-handle]").forEach(function (el) {
+      el.textContent = handle ? "@" + handle : "Instagram";
+    });
+    var year = document.querySelectorAll("[data-year]");
+    year.forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  }
+
+  GTA.esc = esc;
+  GTA.icon = icon;
+  GTA.loadProducts = loadProducts;
+  GTA.card = card;
+  GTA.productUrl = productUrl;
+  GTA.priceLabel = priceLabel;
+
+  initNav();
+  initConfigLinks();
+
+  // Homepage: featured products.
+  var featured = document.getElementById("featured-grid");
+  if (featured) {
+    loadProducts().then(function (data) {
+      var list = data.products.filter(function (p) { return p.featured; }).slice(0, 4);
+      featured.innerHTML = list.map(function (p) { return card(p, data); }).join("");
+      featured.setAttribute("aria-busy", "false");
+    }).catch(function () {
+      featured.innerHTML = '<p class="notice">Journals couldn\'t load right now. <a href="explore.html">See them all on the Explore page</a>.</p>';
+    });
+  }
+})();
