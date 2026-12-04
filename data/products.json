@@ -1,292 +1,547 @@
 {
   "categories": [
     {
-      "id": "planners",
-      "name": "Planners",
-      "description": "Dated and undated planners to hold your days, weeks and months."
+      "id": "dreamy",
+      "name": "Dreamy",
+      "description": "Soft, sweet and a little bit romantic."
     },
     {
-      "id": "creative",
-      "name": "Creative",
-      "description": "Playful pages for collecting, sketching, sticking and making."
+      "id": "calm",
+      "name": "Calm",
+      "description": "Quiet lilac and blue tones for peaceful planning."
     },
     {
-      "id": "wellness",
-      "name": "Wellness",
-      "description": "Gentle prompts and trackers for rest, habits and moods."
+      "id": "minimal",
+      "name": "Minimal",
+      "description": "Clean lines and simple colours, light or dark."
     },
     {
-      "id": "travel",
-      "name": "Travel",
-      "description": "Plan trips, keep tickets and remember the little moments away."
+      "id": "colourful",
+      "name": "Colourful",
+      "description": "Bright, happy colours for every day of the year."
     }
   ],
   "products": [
     {
-      "id": "2027-digital-journal",
-      "name": "2027 Digital Journal",
-      "category": "planners",
-      "collection": "digital-journals",
-      "shortDescription": "A cosy, fully dated 2027 diary with monthly and weekly spreads, trackers and creative corners.",
+      "id": "dream-girl",
+      "name": "Dream Girl",
+      "category": "dreamy",
+      "collection": "2027-digital-planners",
+      "shortDescription": "Burgundy and cherry pink, with polka dots, stripes, gingham, lace and little polaroids.",
       "description": [
-        "A full year of lovely everyday moments, made for GoodNotes and other PDF note-taking apps. Soft colours, washi-tape details and clickable tabs keep everything one tap away.",
-        "Inside you'll find a 2027 calendar, important dates, goals and wishlists, a reading journal, monthly money and mood pages, weekly spreads and little creative corners with colouring pages and word searches."
+        "The pink edition: cherry and burgundy tones, polka dots, stripes, gingham, lace, rope bows and pearls.",
+        "Inside, it's a full 2027 planner: a welcome page, year pages, a Monday-start and a Sunday-start version of every month and week, trackers, finance, reading, wellness, travel and work sections, and a library of undated templates. Every tab and link is tappable, so you can jump anywhere in a second.",
+        "It comes with 9 cover options. Keep the one you love and delete the rest."
       ],
       "features": [
-        "142 hyperlinked pages",
-        "Dated January to December 2027",
-        "Monthly, weekly and tracker pages",
-        "Reading, goals and wishlist sections",
-        "Landscape, works in GoodNotes, Notability and other PDF apps"
+        "325 hyperlinked landscape pages",
+        "9 cover options to choose from",
+        "Monday-start and Sunday-start weeks",
+        "Monthly calendars, goals, habits, moods and money",
+        "Finance, reading, wellness, travel and work sections",
+        "28 undated templates",
+        "Works in GoodNotes, Notability and other PDF apps"
       ],
-      "cover": "assets/images/products/2027-digital-journal/cover.webp",
-      "coverAlt": "The 2027 Diary cover: a lavender journal with washi tape, polaroid frames, a stamp and a gold snap clasp.",
+      "cover": "assets/images/products/dream-girl/cover.webp",
+      "coverAlt": "The Dream Girl 2027 planner cover",
+      "screen": "assets/images/products/dream-girl/screen-cover.webp",
       "previews": [
         {
-          "src": "assets/images/products/2027-digital-journal/preview-01-contents-and-months.webp",
-          "alt": "Contents page and month index with colourful month tabs"
+          "src": "assets/images/products/dream-girl/preview-01-welcome.webp",
+          "alt": "Dream Girl: Welcome page"
         },
         {
-          "src": "assets/images/products/2027-digital-journal/preview-02-year-at-a-glance.webp",
-          "alt": "Year at a glance and favourites pages"
+          "src": "assets/images/products/dream-girl/preview-02-months-and-weeks.webp",
+          "alt": "Dream Girl: Months and weeks index"
         },
         {
-          "src": "assets/images/products/2027-digital-journal/preview-03-calendar.webp",
-          "alt": "Full 2027 calendar spread"
+          "src": "assets/images/products/dream-girl/preview-03-january-opener.webp",
+          "alt": "Dream Girl: January opener with the monthly calendar"
         },
         {
-          "src": "assets/images/products/2027-digital-journal/preview-04-goals-and-wishlist.webp",
-          "alt": "Goals for the year, wishlist and vision board pages"
+          "src": "assets/images/products/dream-girl/preview-04-weekly-spread.webp",
+          "alt": "Dream Girl: A weekly spread"
         },
         {
-          "src": "assets/images/products/2027-digital-journal/preview-05-reading-journal.webp",
-          "alt": "To be read list and currently reading bookshelf"
+          "src": "assets/images/products/dream-girl/preview-05-creative-corner.webp",
+          "alt": "Dream Girl: Creative corner with a word search and affirmation"
         },
         {
-          "src": "assets/images/products/2027-digital-journal/preview-06-money-and-mood.webp",
-          "alt": "Monthly money tracker and mood tracker"
+          "src": "assets/images/products/dream-girl/preview-06-finance-overview.webp",
+          "alt": "Dream Girl: Finance overview"
         },
         {
-          "src": "assets/images/products/2027-digital-journal/preview-07-creative-corner.webp",
-          "alt": "Creative corner with a word search and a colouring page of a shopfront"
+          "src": "assets/images/products/dream-girl/preview-07-finance-monthly.webp",
+          "alt": "Dream Girl: Monthly money spread"
         },
         {
-          "src": "assets/images/products/2027-digital-journal/preview-08-april-monthly.webp",
-          "alt": "April divider page with a lemonade illustration and the April monthly calendar"
+          "src": "assets/images/products/dream-girl/preview-08-template-library.webp",
+          "alt": "Dream Girl: Template library"
         },
         {
-          "src": "assets/images/products/2027-digital-journal/preview-09-weekly-spread.webp",
-          "alt": "A weekly spread with daily sections and habit circles"
+          "src": "assets/images/products/dream-girl/preview-09-habit-tracker-template.webp",
+          "alt": "Dream Girl: Habit tracker template"
+        },
+        {
+          "src": "assets/images/products/dream-girl/preview-10-instagram-page.webp",
+          "alt": "Dream Girl: The explore page with Good Things Around on Instagram"
         }
       ],
-      "pdf": "assets/pdfs/good-things-around-2027-digital-journal.pdf",
-      "fileSize": "24 MB",
-      "pages": 142,
+      "screenPages": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "accent": "#C9506A",
+      "pdf": "assets/pdfs/good-things-around-2027-dream-girl.pdf",
+      "fileSize": "14 MB",
+      "pages": 325,
       "format": "PDF, landscape",
       "free": true,
       "price": null,
       "featured": true,
       "placeholder": false,
+      "showroom": true,
       "tags": [
         "2027",
         "dated",
-        "goodnotes",
         "hyperlinked"
       ]
     },
     {
-      "id": "minimalist-digital-journal",
-      "name": "Minimalist Digital Journal",
-      "category": "planners",
-      "collection": "digital-journals",
-      "shortDescription": "Quiet, airy pages for clear thinking. Undated, so you can start any day.",
+      "id": "lavender-mist",
+      "name": "Lavender Mist",
+      "category": "calm",
+      "collection": "2027-digital-planners",
+      "shortDescription": "Soft lilac, periwinkle and mist, with light sage-green accents.",
       "description": [
-        "Clean layouts, soft sage accents and plenty of white space. Use it as a daily planner, a notebook or a simple place to empty your head."
+        "Lavender Mist is coloured in lilac, periwinkle and soft mist, with light sage-green accents on every third month.",
+        "Inside, it's a full 2027 planner: a welcome page, year pages, a Monday-start and a Sunday-start version of every month and week, trackers, finance, reading, wellness, travel and work sections, and a library of undated templates. Every tab and link is tappable, so you can jump anywhere in a second.",
+        "It comes with 11 cover options. Keep the one you love and delete the rest."
       ],
       "features": [
-        "Undated daily, weekly and monthly pages",
-        "Hyperlinked tabs",
-        "Notes and dot-grid pages"
+        "327 hyperlinked landscape pages",
+        "11 cover options to choose from",
+        "Monday-start and Sunday-start weeks",
+        "Monthly calendars, goals, habits, moods and money",
+        "Finance, reading, wellness, travel and work sections",
+        "28 undated templates",
+        "Works in GoodNotes, Notability and other PDF apps"
       ],
-      "cover": "assets/images/products/minimalist-digital-journal/cover-placeholder.svg",
-      "coverAlt": "Placeholder cover for the Minimalist Digital Journal",
+      "cover": "assets/images/products/lavender-mist/cover.webp",
+      "coverAlt": "The Lavender Mist 2027 planner cover",
+      "screen": "assets/images/products/lavender-mist/screen-cover.webp",
       "previews": [
         {
-          "src": "assets/images/products/minimalist-digital-journal/preview-placeholder-1.svg",
-          "alt": "Placeholder preview page"
+          "src": "assets/images/products/lavender-mist/preview-01-welcome.webp",
+          "alt": "Lavender Mist: Welcome page"
         },
         {
-          "src": "assets/images/products/minimalist-digital-journal/preview-placeholder-2.svg",
-          "alt": "Placeholder preview page"
+          "src": "assets/images/products/lavender-mist/preview-02-months-and-weeks.webp",
+          "alt": "Lavender Mist: Months and weeks index"
+        },
+        {
+          "src": "assets/images/products/lavender-mist/preview-03-january-opener.webp",
+          "alt": "Lavender Mist: January opener with the monthly calendar"
+        },
+        {
+          "src": "assets/images/products/lavender-mist/preview-04-weekly-spread.webp",
+          "alt": "Lavender Mist: A weekly spread"
+        },
+        {
+          "src": "assets/images/products/lavender-mist/preview-05-creative-corner.webp",
+          "alt": "Lavender Mist: Creative corner with a word search and affirmation"
+        },
+        {
+          "src": "assets/images/products/lavender-mist/preview-06-finance-overview.webp",
+          "alt": "Lavender Mist: Finance overview"
+        },
+        {
+          "src": "assets/images/products/lavender-mist/preview-07-finance-monthly.webp",
+          "alt": "Lavender Mist: Monthly money spread"
+        },
+        {
+          "src": "assets/images/products/lavender-mist/preview-08-template-library.webp",
+          "alt": "Lavender Mist: Template library"
+        },
+        {
+          "src": "assets/images/products/lavender-mist/preview-09-habit-tracker-template.webp",
+          "alt": "Lavender Mist: Habit tracker template"
+        },
+        {
+          "src": "assets/images/products/lavender-mist/preview-10-instagram-page.webp",
+          "alt": "Lavender Mist: The explore page with Good Things Around on Instagram"
         }
       ],
-      "pdf": null,
-      "fileSize": null,
-      "pages": null,
-      "format": "PDF",
+      "screenPages": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "accent": "#9A87C2",
+      "pdf": "assets/pdfs/good-things-around-2027-lavender-mist.pdf",
+      "fileSize": "17 MB",
+      "pages": 327,
+      "format": "PDF, landscape",
       "free": true,
       "price": null,
       "featured": true,
-      "placeholder": true,
+      "placeholder": false,
+      "showroom": true,
       "tags": [
-        "undated",
-        "minimal"
+        "2027",
+        "dated",
+        "hyperlinked"
       ]
     },
     {
-      "id": "scrapbook-journal",
-      "name": "Scrapbook Journal",
-      "category": "creative",
-      "collection": "digital-journals",
-      "shortDescription": "Polaroid frames, ticket stubs and washi tape for collecting the moments you want to keep.",
+      "id": "cool-blue",
+      "name": "Cool Blue",
+      "category": "calm",
+      "collection": "2027-digital-planners",
+      "shortDescription": "Powder blue, periwinkle and lavender, with small lavender and sunflower touches.",
       "description": [
-        "A digital scrapbook for photos, notes and the little things you don't want to forget. Drop in pictures, add stickers and write around them."
+        "Cool Blue is coloured in powder blue, periwinkle and lavender, with small lavender and sunflower touches on the header pages.",
+        "Inside, it's a full 2027 planner: a welcome page, year pages, a Monday-start and a Sunday-start version of every month and week, trackers, finance, reading, wellness, travel and work sections, and a library of undated templates. Every tab and link is tappable, so you can jump anywhere in a second.",
+        "It comes with 6 cover options. Keep the one you love and delete the rest."
       ],
       "features": [
-        "Photo and polaroid layouts",
-        "Memory and gratitude pages",
-        "Sticker-friendly spreads"
+        "322 hyperlinked landscape pages",
+        "6 cover options to choose from",
+        "Monday-start and Sunday-start weeks",
+        "Monthly calendars, goals, habits, moods and money",
+        "Finance, reading, wellness, travel and work sections",
+        "28 undated templates",
+        "Works in GoodNotes, Notability and other PDF apps"
       ],
-      "cover": "assets/images/products/scrapbook-journal/cover-placeholder.svg",
-      "coverAlt": "Placeholder cover for the Scrapbook Journal",
+      "cover": "assets/images/products/cool-blue/cover.webp",
+      "coverAlt": "The Cool Blue 2027 planner cover",
+      "screen": "assets/images/products/cool-blue/screen-cover.webp",
       "previews": [
         {
-          "src": "assets/images/products/scrapbook-journal/preview-placeholder-1.svg",
-          "alt": "Placeholder preview page"
+          "src": "assets/images/products/cool-blue/preview-01-welcome.webp",
+          "alt": "Cool Blue: Welcome page"
         },
         {
-          "src": "assets/images/products/scrapbook-journal/preview-placeholder-2.svg",
-          "alt": "Placeholder preview page"
+          "src": "assets/images/products/cool-blue/preview-02-months-and-weeks.webp",
+          "alt": "Cool Blue: Months and weeks index"
+        },
+        {
+          "src": "assets/images/products/cool-blue/preview-03-january-opener.webp",
+          "alt": "Cool Blue: January opener with the monthly calendar"
+        },
+        {
+          "src": "assets/images/products/cool-blue/preview-04-weekly-spread.webp",
+          "alt": "Cool Blue: A weekly spread"
+        },
+        {
+          "src": "assets/images/products/cool-blue/preview-05-creative-corner.webp",
+          "alt": "Cool Blue: Creative corner with a word search and affirmation"
+        },
+        {
+          "src": "assets/images/products/cool-blue/preview-06-finance-overview.webp",
+          "alt": "Cool Blue: Finance overview"
+        },
+        {
+          "src": "assets/images/products/cool-blue/preview-07-finance-monthly.webp",
+          "alt": "Cool Blue: Monthly money spread"
+        },
+        {
+          "src": "assets/images/products/cool-blue/preview-08-template-library.webp",
+          "alt": "Cool Blue: Template library"
+        },
+        {
+          "src": "assets/images/products/cool-blue/preview-09-habit-tracker-template.webp",
+          "alt": "Cool Blue: Habit tracker template"
+        },
+        {
+          "src": "assets/images/products/cool-blue/preview-10-instagram-page.webp",
+          "alt": "Cool Blue: The explore page with Good Things Around on Instagram"
         }
       ],
-      "pdf": null,
-      "fileSize": null,
-      "pages": null,
-      "format": "PDF",
+      "screenPages": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "accent": "#6F86C8",
+      "pdf": "assets/pdfs/good-things-around-2027-cool-blue.pdf",
+      "fileSize": "15 MB",
+      "pages": 322,
+      "format": "PDF, landscape",
       "free": true,
       "price": null,
       "featured": true,
-      "placeholder": true,
+      "placeholder": false,
+      "showroom": true,
       "tags": [
-        "memories",
-        "photos"
+        "2027",
+        "dated",
+        "hyperlinked"
       ]
     },
     {
-      "id": "wellness-journal",
-      "name": "Wellness Journal",
-      "category": "wellness",
-      "collection": "digital-journals",
-      "shortDescription": "Habit, sleep and mood trackers with soft prompts for slower, kinder days.",
+      "id": "crisp-white",
+      "name": "Crisp White",
+      "category": "minimal",
+      "collection": "2027-digital-planners",
+      "shortDescription": "White paper, warm cream and soft greige, with charcoal ink and thin lines.",
       "description": [
-        "Check in with yourself. Track water, sleep, movement and mood, and use the gentle reflection prompts when you need a pause."
+        "Crisp White is the minimal line edition: white paper, warm cream and soft greige, with charcoal ink and thin lines. No stickers, no script lettering.",
+        "Inside, it's a full 2027 planner: a welcome page, year pages, a Monday-start and a Sunday-start version of every month and week, trackers, finance, reading, wellness, travel and work sections, and a library of undated templates. Every tab and link is tappable, so you can jump anywhere in a second.",
+        "It comes with 6 cover options. Keep the one you love and delete the rest."
       ],
       "features": [
-        "Habit and mood trackers",
-        "Daily check-in pages",
-        "Reflection prompts"
+        "322 hyperlinked landscape pages",
+        "6 cover options to choose from",
+        "Monday-start and Sunday-start weeks",
+        "Monthly calendars, goals, habits, moods and money",
+        "Finance, reading, wellness, travel and work sections",
+        "28 undated templates",
+        "Works in GoodNotes, Notability and other PDF apps"
       ],
-      "cover": "assets/images/products/wellness-journal/cover-placeholder.svg",
-      "coverAlt": "Placeholder cover for the Wellness Journal",
+      "cover": "assets/images/products/crisp-white/cover.webp",
+      "coverAlt": "The Crisp White 2027 planner cover",
+      "screen": "assets/images/products/crisp-white/screen-cover.webp",
       "previews": [
         {
-          "src": "assets/images/products/wellness-journal/preview-placeholder-1.svg",
-          "alt": "Placeholder preview page"
+          "src": "assets/images/products/crisp-white/preview-01-welcome.webp",
+          "alt": "Crisp White: Welcome page"
         },
         {
-          "src": "assets/images/products/wellness-journal/preview-placeholder-2.svg",
-          "alt": "Placeholder preview page"
-        }
-      ],
-      "pdf": null,
-      "fileSize": null,
-      "pages": null,
-      "format": "PDF",
-      "free": true,
-      "price": null,
-      "featured": false,
-      "placeholder": true,
-      "tags": [
-        "habits",
-        "self-care"
-      ]
-    },
-    {
-      "id": "travel-journal",
-      "name": "Travel Journal",
-      "category": "travel",
-      "collection": "digital-journals",
-      "shortDescription": "Itineraries, packing lists and memory pages for trips big and small.",
-      "description": [
-        "Plan the trip, pack the bag, then fill the pages with tickets, photos and favourite places once you're there."
-      ],
-      "features": [
-        "Trip planner and itinerary",
-        "Packing and budget lists",
-        "Memory pages for each day"
-      ],
-      "cover": "assets/images/products/travel-journal/cover-placeholder.svg",
-      "coverAlt": "Placeholder cover for the Travel Journal",
-      "previews": [
-        {
-          "src": "assets/images/products/travel-journal/preview-placeholder-1.svg",
-          "alt": "Placeholder preview page"
+          "src": "assets/images/products/crisp-white/preview-02-months-and-weeks.webp",
+          "alt": "Crisp White: Months and weeks index"
         },
         {
-          "src": "assets/images/products/travel-journal/preview-placeholder-2.svg",
-          "alt": "Placeholder preview page"
-        }
-      ],
-      "pdf": null,
-      "fileSize": null,
-      "pages": null,
-      "format": "PDF",
-      "free": true,
-      "price": null,
-      "featured": false,
-      "placeholder": true,
-      "tags": [
-        "trips",
-        "itinerary"
-      ]
-    },
-    {
-      "id": "creative-journal",
-      "name": "Creative Journal",
-      "category": "creative",
-      "collection": "digital-journals",
-      "shortDescription": "Doodle prompts, colouring pages and blank spreads to play, sketch and make.",
-      "description": [
-        "A little studio in your tablet. Prompts to get you started, colouring pages for slow evenings and blank spreads for whatever comes next."
-      ],
-      "features": [
-        "Drawing and doodle prompts",
-        "Colouring pages",
-        "Blank and grid spreads"
-      ],
-      "cover": "assets/images/products/creative-journal/cover-placeholder.svg",
-      "coverAlt": "Placeholder cover for the Creative Journal",
-      "previews": [
-        {
-          "src": "assets/images/products/creative-journal/preview-placeholder-1.svg",
-          "alt": "Placeholder preview page"
+          "src": "assets/images/products/crisp-white/preview-03-january-opener.webp",
+          "alt": "Crisp White: January opener with the monthly calendar"
         },
         {
-          "src": "assets/images/products/creative-journal/preview-placeholder-2.svg",
-          "alt": "Placeholder preview page"
+          "src": "assets/images/products/crisp-white/preview-04-weekly-spread.webp",
+          "alt": "Crisp White: A weekly spread"
+        },
+        {
+          "src": "assets/images/products/crisp-white/preview-05-creative-corner.webp",
+          "alt": "Crisp White: Creative corner with a word search and affirmation"
+        },
+        {
+          "src": "assets/images/products/crisp-white/preview-06-finance-overview.webp",
+          "alt": "Crisp White: Finance overview"
+        },
+        {
+          "src": "assets/images/products/crisp-white/preview-07-finance-monthly.webp",
+          "alt": "Crisp White: Monthly money spread"
+        },
+        {
+          "src": "assets/images/products/crisp-white/preview-08-template-library.webp",
+          "alt": "Crisp White: Template library"
+        },
+        {
+          "src": "assets/images/products/crisp-white/preview-09-habit-tracker-template.webp",
+          "alt": "Crisp White: Habit tracker template"
+        },
+        {
+          "src": "assets/images/products/crisp-white/preview-10-instagram-page.webp",
+          "alt": "Crisp White: The explore page with Good Things Around on Instagram"
         }
       ],
-      "pdf": null,
-      "fileSize": null,
-      "pages": null,
-      "format": "PDF",
+      "screenPages": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "accent": "#B7AA95",
+      "pdf": "assets/pdfs/good-things-around-2027-crisp-white.pdf",
+      "fileSize": "15 MB",
+      "pages": 322,
+      "format": "PDF, landscape",
       "free": true,
       "price": null,
       "featured": true,
-      "placeholder": true,
+      "placeholder": false,
+      "showroom": true,
       "tags": [
-        "drawing",
-        "colouring"
+        "2027",
+        "dated",
+        "hyperlinked"
+      ]
+    },
+    {
+      "id": "night-owl",
+      "name": "Night Owl",
+      "category": "minimal",
+      "collection": "2027-digital-planners",
+      "shortDescription": "Charcoal pages with soft light text and warm gold accents.",
+      "description": [
+        "Night Owl has charcoal pages with soft light text and warm gold accents, for anyone who loves dark mode.",
+        "Inside, it's a full 2027 planner: a welcome page, year pages, a Monday-start and a Sunday-start version of every month and week, trackers, finance, reading, wellness, travel and work sections, and a library of undated templates. Every tab and link is tappable, so you can jump anywhere in a second.",
+        "It comes with 10 cover options. Keep the one you love and delete the rest."
+      ],
+      "features": [
+        "326 hyperlinked landscape pages",
+        "10 cover options to choose from",
+        "Monday-start and Sunday-start weeks",
+        "Monthly calendars, goals, habits, moods and money",
+        "Finance, reading, wellness, travel and work sections",
+        "28 undated templates",
+        "Works in GoodNotes, Notability and other PDF apps"
+      ],
+      "cover": "assets/images/products/night-owl/cover.webp",
+      "coverAlt": "The Night Owl 2027 planner cover",
+      "screen": "assets/images/products/night-owl/screen-cover.webp",
+      "previews": [
+        {
+          "src": "assets/images/products/night-owl/preview-01-welcome.webp",
+          "alt": "Night Owl: Welcome page"
+        },
+        {
+          "src": "assets/images/products/night-owl/preview-02-months-and-weeks.webp",
+          "alt": "Night Owl: Months and weeks index"
+        },
+        {
+          "src": "assets/images/products/night-owl/preview-03-january-opener.webp",
+          "alt": "Night Owl: January opener with the monthly calendar"
+        },
+        {
+          "src": "assets/images/products/night-owl/preview-04-weekly-spread.webp",
+          "alt": "Night Owl: A weekly spread"
+        },
+        {
+          "src": "assets/images/products/night-owl/preview-05-creative-corner.webp",
+          "alt": "Night Owl: Creative corner with a word search and affirmation"
+        },
+        {
+          "src": "assets/images/products/night-owl/preview-06-finance-overview.webp",
+          "alt": "Night Owl: Finance overview"
+        },
+        {
+          "src": "assets/images/products/night-owl/preview-07-finance-monthly.webp",
+          "alt": "Night Owl: Monthly money spread"
+        },
+        {
+          "src": "assets/images/products/night-owl/preview-08-template-library.webp",
+          "alt": "Night Owl: Template library"
+        },
+        {
+          "src": "assets/images/products/night-owl/preview-09-habit-tracker-template.webp",
+          "alt": "Night Owl: Habit tracker template"
+        },
+        {
+          "src": "assets/images/products/night-owl/preview-10-instagram-page.webp",
+          "alt": "Night Owl: The explore page with Good Things Around on Instagram"
+        }
+      ],
+      "screenPages": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "accent": "#C9A45C",
+      "pdf": "assets/pdfs/good-things-around-2027-night-owl.pdf",
+      "fileSize": "19 MB",
+      "pages": 326,
+      "format": "PDF, landscape",
+      "free": true,
+      "price": null,
+      "featured": true,
+      "placeholder": false,
+      "showroom": true,
+      "tags": [
+        "2027",
+        "dated",
+        "hyperlinked"
+      ]
+    },
+    {
+      "id": "rainbow",
+      "name": "Rainbow",
+      "category": "colourful",
+      "collection": "2027-digital-planners",
+      "shortDescription": "Warm peach pages with bright coral, tangerine, sunshine, mint, sky and grape accents.",
+      "description": [
+        "Rainbow has warm peach pages with bright coral, tangerine, sunshine, mint, sky and grape accents.",
+        "Inside, it's a full 2027 planner: a welcome page, year pages, a Monday-start and a Sunday-start version of every month and week, trackers, finance, reading, wellness, travel and work sections, and a library of undated templates. Every tab and link is tappable, so you can jump anywhere in a second.",
+        "It comes with 10 cover options. Keep the one you love and delete the rest."
+      ],
+      "features": [
+        "326 hyperlinked landscape pages",
+        "10 cover options to choose from",
+        "Monday-start and Sunday-start weeks",
+        "Monthly calendars, goals, habits, moods and money",
+        "Finance, reading, wellness, travel and work sections",
+        "28 undated templates",
+        "Works in GoodNotes, Notability and other PDF apps"
+      ],
+      "cover": "assets/images/products/rainbow/cover.webp",
+      "coverAlt": "The Rainbow 2027 planner cover",
+      "screen": "assets/images/products/rainbow/screen-cover.webp",
+      "previews": [
+        {
+          "src": "assets/images/products/rainbow/preview-01-welcome.webp",
+          "alt": "Rainbow: Welcome page"
+        },
+        {
+          "src": "assets/images/products/rainbow/preview-02-months-and-weeks.webp",
+          "alt": "Rainbow: Months and weeks index"
+        },
+        {
+          "src": "assets/images/products/rainbow/preview-03-january-opener.webp",
+          "alt": "Rainbow: January opener with the monthly calendar"
+        },
+        {
+          "src": "assets/images/products/rainbow/preview-04-weekly-spread.webp",
+          "alt": "Rainbow: A weekly spread"
+        },
+        {
+          "src": "assets/images/products/rainbow/preview-05-creative-corner.webp",
+          "alt": "Rainbow: Creative corner with a word search and affirmation"
+        },
+        {
+          "src": "assets/images/products/rainbow/preview-06-finance-overview.webp",
+          "alt": "Rainbow: Finance overview"
+        },
+        {
+          "src": "assets/images/products/rainbow/preview-07-finance-monthly.webp",
+          "alt": "Rainbow: Monthly money spread"
+        },
+        {
+          "src": "assets/images/products/rainbow/preview-08-template-library.webp",
+          "alt": "Rainbow: Template library"
+        },
+        {
+          "src": "assets/images/products/rainbow/preview-09-habit-tracker-template.webp",
+          "alt": "Rainbow: Habit tracker template"
+        },
+        {
+          "src": "assets/images/products/rainbow/preview-10-instagram-page.webp",
+          "alt": "Rainbow: The explore page with Good Things Around on Instagram"
+        }
+      ],
+      "screenPages": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "accent": "#F08A4B",
+      "pdf": "assets/pdfs/good-things-around-2027-rainbow.pdf",
+      "fileSize": "16 MB",
+      "pages": 326,
+      "format": "PDF, landscape",
+      "free": true,
+      "price": null,
+      "featured": true,
+      "placeholder": false,
+      "showroom": true,
+      "tags": [
+        "2027",
+        "dated",
+        "hyperlinked"
       ]
     }
   ]

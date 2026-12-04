@@ -94,16 +94,15 @@
 
         '<div class="product">' +
           '<div class="product-media">' +
-            '<button type="button" class="product-cover" data-open-demo="0" aria-label="Open preview pages of ' + esc(p.name) + '">' +
-              '<span class="tape" aria-hidden="true"></span>' +
-              '<img src="' + esc(p.cover) + '" alt="' + esc(p.coverAlt || p.name) + '" width="800" height="1000">' +
+            '<button type="button" class="product-cover is-cutout" data-open-demo="0" aria-label="Open preview pages of ' + esc(p.name) + '" style="--accent:' + esc(p.accent || "#89977D") + '">' +
+              '<img src="' + esc(p.cover) + '" alt="' + esc(p.coverAlt || p.name) + '" width="760" height="1080">' +
             "</button>" +
             '<svg class="doodle d-star" aria-hidden="true"><use href="assets/images/doodles.svg#sparkle"></use></svg>' +
             '<svg class="doodle d-flower" aria-hidden="true"><use href="assets/images/doodles.svg#flower"></use></svg>' +
           "</div>" +
 
           '<div class="product-info">' +
-            '<p class="eyebrow">' + esc(catName) + " · Digital journal</p>" +
+            '<p class="eyebrow">' + esc(catName) + " · 2027 digital planner</p>" +
             "<h1>" + esc(p.name) + "</h1>" +
             '<p class="lede">' + esc(p.shortDescription) + "</p>" +
             '<p class="price-line"><span class="badge badge-free">' + (p.free ? "Free" : esc(p.price || "")) + "</span>" +
@@ -138,72 +137,14 @@
     if (hasPdf) initDownload(p);
   }
 
-  // ---- Preview viewer (demo) ---------------------------------------------
+  // ---- Preview viewer (demo): shared code in viewer.js -------------------
   function initViewer(p, previews) {
-    var dlg = document.getElementById("viewer");
-    if (!dlg || !previews.length) return;
-    var img = dlg.querySelector(".viewer-img");
-    var cap = dlg.querySelector(".viewer-caption");
-    var counter = dlg.querySelector(".viewer-count");
-    var title = dlg.querySelector("#viewer-title");
-    var thumbs = dlg.querySelector(".viewer-thumbs");
-    var idx = 0;
-    title.textContent = p.name + (p.placeholder ? " (placeholder pages)" : "");
-
-    thumbs.innerHTML = previews.map(function (pr, i) {
-      return '<li><button type="button" data-goto="' + i + '" aria-label="Page ' + (i + 1) + '"><img src="' + esc(pr.src) + '" alt="" loading="lazy"></button></li>';
-    }).join("");
-
-    function show(i) {
-      idx = (i + previews.length) % previews.length;
-      img.src = previews[idx].src;
-      img.alt = previews[idx].alt || "";
-      cap.textContent = previews[idx].alt || "";
-      counter.textContent = (idx + 1) + " / " + previews.length;
-      thumbs.querySelectorAll("button").forEach(function (b, j) {
-        b.setAttribute("aria-current", j === idx ? "true" : "false");
-        if (j === idx) b.scrollIntoView({ block: "nearest", inline: "center" });
-      });
-      // Warm up the next image.
-      var next = new Image(); next.src = previews[(idx + 1) % previews.length].src;
-    }
-
-    function open(i, source) {
-      show(i);
-      if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
-      document.body.classList.add("no-scroll");
-      GTA.track("demo_open", Object.assign(GTA.productParams(p), {
-        preview_count: previews.length, start_page: i + 1, open_source: source, is_placeholder: !!p.placeholder
-      }));
-    }
-
+    if (!previews.length) return;
     root.addEventListener("click", function (e) {
       var b = e.target.closest("[data-open-demo]");
       if (!b) return;
       var source = b.classList.contains("product-cover") ? "cover" : (b.closest(".peek-strip") ? "thumbnail" : "button");
-      open(parseInt(b.getAttribute("data-open-demo"), 10) || 0, source);
-    });
-    dlg.querySelector(".viewer-prev").addEventListener("click", function () { show(idx - 1); });
-    dlg.querySelector(".viewer-next").addEventListener("click", function () { show(idx + 1); });
-    thumbs.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-goto]"); if (b) show(parseInt(b.getAttribute("data-goto"), 10));
-    });
-    dlg.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowRight") { show(idx + 1); e.preventDefault(); }
-      if (e.key === "ArrowLeft") { show(idx - 1); e.preventDefault(); }
-    });
-    // Click on the dark backdrop closes.
-    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
-    dlg.addEventListener("close", function () { document.body.classList.remove("no-scroll"); });
-
-    // Swipe on touch screens.
-    var x0 = null;
-    img.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-    img.addEventListener("touchend", function (e) {
-      if (x0 === null) return;
-      var dx = e.changedTouches[0].clientX - x0;
-      if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1));
-      x0 = null;
+      GTA.openViewer(p, parseInt(b.getAttribute("data-open-demo"), 10) || 0, source);
     });
   }
 

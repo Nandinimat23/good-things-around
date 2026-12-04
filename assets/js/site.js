@@ -46,25 +46,26 @@
 
   function priceLabel(p) { return p.free ? "Free" : (p.price ? esc(p.price) : "Coming soon"); }
 
+  // A product card with a 3D-tilted cover mockup, a Preview button and a View details link.
   function card(p, data, opts) {
     opts = opts || {};
-    var tilt = ["tilt-a", "tilt-b", "tilt-c"][Math.abs(hash(p.id)) % 3];
+    var url = productUrl(p);
     return (
-      '<article class="card ' + tilt + '">' +
-        '<a class="card-link" href="' + productUrl(p) + '">' +
-          '<div class="card-cover">' +
-            '<span class="tape" aria-hidden="true"></span>' +
-            '<img src="' + esc(p.cover) + '" alt="' + esc(p.coverAlt || p.name + " cover") + '" loading="' + (opts.eager ? "eager" : "lazy") + '" width="800" height="1000">' +
-            (p.placeholder ? '<span class="badge badge-soon">Coming soon</span>' : "") +
-          "</div>" +
-          '<div class="card-body">' +
-            '<p class="card-cat">' + esc(data.categoryName(p.category)) + "</p>" +
-            '<h3 class="card-title">' + esc(p.name) + "</h3>" +
-            '<p class="card-desc">' + esc(p.shortDescription) + "</p>" +
-            '<p class="card-meta"><span class="price">' + priceLabel(p) + "</span>" +
-            '<span class="card-cta">' + (p.placeholder ? "Take a peek" : "Preview &amp; download") + " &rarr;</span></p>" +
-          "</div>" +
+      '<article class="card mock" style="--accent:' + esc(p.accent || "#89977D") + '">' +
+        '<a class="mock-stage" href="' + url + '" tabindex="-1" aria-hidden="true">' +
+          '<span class="mock-book"><img src="' + esc(p.cover) + '" alt="" loading="' + (opts.eager ? "eager" : "lazy") + '" width="760" height="1080"></span>' +
+          '<span class="mock-shadow"></span>' +
+          (p.placeholder ? '<span class="badge badge-soon">Coming soon</span>' : "") +
         "</a>" +
+        '<div class="card-body">' +
+          '<p class="card-cat">' + esc(data.categoryName(p.category)) + ' <span class="price">' + priceLabel(p) + "</span></p>" +
+          '<h3 class="card-title"><a href="' + url + '">' + esc(p.name) + "</a></h3>" +
+          '<p class="card-desc">' + esc(p.shortDescription) + "</p>" +
+          '<div class="card-actions">' +
+            '<button type="button" class="btn btn-secondary btn-sm" data-preview-id="' + esc(p.id) + '" data-preview-source="card">' + icon("eye") + " Preview</button>" +
+            '<a class="btn btn-primary btn-sm" href="' + url + '">View details</a>' +
+          "</div>" +
+        "</div>" +
       "</article>"
     );
   }
@@ -107,6 +108,18 @@
     document.querySelectorAll("[data-instagram-handle]").forEach(function (el) {
       el.textContent = handle ? "@" + handle : "Instagram";
     });
+    var personal = String(config.personalInstagramHandle || "").replace(/^@/, "");
+    document.querySelectorAll("[data-instagram-personal-link]").forEach(function (a) {
+      if (!personal) { (a.closest("li, p") || a).hidden = true; return; }
+      a.href = "https://www.instagram.com/" + encodeURIComponent(personal) + "/"; a.target = "_blank"; a.rel = "noopener";
+    });
+    document.querySelectorAll("[data-instagram-personal-handle]").forEach(function (el) { el.textContent = "@" + personal; });
+    var email = String(config.contactEmail || "").trim();
+    document.querySelectorAll("[data-email-link]").forEach(function (a) {
+      if (!email) { (a.closest("li") || a).hidden = true; return; }
+      a.href = "mailto:" + email;
+      var t = a.querySelector("[data-email-text]"); if (t) t.textContent = email;
+    });
     var year = document.querySelectorAll("[data-year]");
     year.forEach(function (el) { el.textContent = new Date().getFullYear(); });
   }
@@ -125,7 +138,7 @@
   var featured = document.getElementById("featured-grid");
   if (featured) {
     loadProducts().then(function (data) {
-      var list = data.products.filter(function (p) { return p.featured; }).slice(0, 4);
+      var list = data.products.filter(function (p) { return p.featured; }).slice(0, 6);
       featured.innerHTML = list.map(function (p) { return card(p, data); }).join("");
       featured.setAttribute("aria-busy", "false");
     }).catch(function () {
