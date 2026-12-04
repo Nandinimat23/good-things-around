@@ -144,6 +144,9 @@
     root.style.setProperty("--sr-accent", p.accent || "#89977D");
     var url = GTA.productUrl(p);
     screen.href = url;
+    [screen, info.querySelector(".sr-view")].forEach(function (el) {
+      el.setAttribute("data-journal-id", p.id); el.setAttribute("data-journal-name", p.name);
+    });
     screen.setAttribute("aria-label", "Open the " + p.name + " journal");
 
     info.classList.remove("is-in");

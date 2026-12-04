@@ -23,6 +23,7 @@
     render(p, data);
   }).catch(function () {
     root.setAttribute("aria-busy", "false");
+    GTA.pageReady({ journal_found: "load_error" });
     root.innerHTML = '<div class="container narrow page-pad"><p class="notice">Sorry, this journal couldn\'t load. Please refresh, or <a href="explore.html">browse all journals</a>.</p></div>';
   });
 
@@ -34,6 +35,7 @@
       '<p class="hand">oh dear…</p><h1>We couldn\'t find that journal</h1>' +
       '<p>It may have moved or been renamed.</p>' +
       '<p><a class="btn btn-primary" href="explore.html">See all journals</a></p></div>';
+    GTA.pageReady({ journal_found: "no" });
   }
 
   function setMeta(p, catName) {
@@ -131,7 +133,12 @@
           '<div class="grid">' + related.map(function (r) { return GTA.card(r, data); }).join("") + "</div></section>" : "") +
       "</div>";
 
-    GTA.track("view_item", Object.assign(GTA.productParams(p), { is_placeholder: !!p.placeholder }));
+    // One page_view (now that the title is the journal's name), then the journal-level event.
+    GTA.pageReady(GTA.productParams(p));
+    GTA.track("journal_product_view", Object.assign(GTA.productParams(p), {
+      preview_page_count: previews.length,
+      download_available: hasPdf ? "yes" : "no"
+    }));
 
     initViewer(p, previews);
     if (hasPdf) initDownload(p);
@@ -144,7 +151,7 @@
       var b = e.target.closest("[data-open-demo]");
       if (!b) return;
       var source = b.classList.contains("product-cover") ? "cover" : (b.closest(".peek-strip") ? "thumbnail" : "button");
-      GTA.openViewer(p, parseInt(b.getAttribute("data-open-demo"), 10) || 0, source);
+      GTA.openViewer(p, parseInt(b.getAttribute("data-open-demo"), 10) || 0, source, "journal_page");
     });
   }
 
@@ -161,11 +168,12 @@
     link.setAttribute("download", fileName);
 
     btn.addEventListener("click", function () {
-      GTA.track("download_click", Object.assign(GTA.productParams(p), { file_available: true }));
+      GTA.track("journal_download_click", Object.assign(GTA.productParams(p), { file_name: fileName }));
       if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
     });
     link.addEventListener("click", function () {
-      GTA.track("download_request", Object.assign(GTA.productParams(p), {
+      // The browser has been told to download the PDF. This can't confirm the file was saved or opened.
+      GTA.track("journal_download_initiated", Object.assign(GTA.productParams(p), {
         file_name: fileName, file_extension: "pdf", file_size: p.fileSize || undefined
       }));
       var thanks = dlg.querySelector(".download-thanks");

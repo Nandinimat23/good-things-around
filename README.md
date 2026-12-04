@@ -22,7 +22,7 @@ data/products.json    ★ All journal information lives here
 assets/
   css/style.css       Colours, fonts and layout
   js/config.js        ★ Site settings: GA4 ID, Instagram handle, contact email
-  js/analytics.js     Google Analytics 4 events
+  js/analytics.js     Google Analytics 4 setup, consent and events (see ANALYTICS.md)
   js/site.js          Menu, product cards, shared code
   js/explore.js       Explore page filters
   js/product.js       Product page and downloads
@@ -152,33 +152,13 @@ contactEmail: "goodthingsaround.co@gmail.com",    // "" hides the email + form
 
 ---
 
-## Set up Google Analytics 4
+## Google Analytics 4
 
-1. Go to [analytics.google.com](https://analytics.google.com) → **Admin** → **Create property** → add a **Web** data stream with your site address.
-2. Copy the **Measurement ID** (looks like `G-AB12CD34EF`).
-3. In `assets/js/config.js` replace `"G-XXXXXXXXXX"` with your ID and commit. Analytics stays switched off until you do this.
-4. In GA4, go to **Admin → Custom definitions → Create custom dimension** (scope: *Event*) for each of these, so they show up in reports:
-   `product_id`, `product_name`, `product_category`, `link_location`, `filter_category`, `campaign_source`, `campaign_medium`, `campaign_name`.
-5. Optional: in **Admin → Events**, mark `download_request` as a **Key event** (conversion).
+Analytics is set up with the Measurement ID `G-LHW99RC810` (in `assets/js/config.js`). Everything about it (the one-time settings to change in GA4, every event and parameter, privacy and consent, testing and where to find the reports) is in **[ANALYTICS.md](ANALYTICS.md)**.
 
-### Events the site sends
+Short version of what is tracked: one page view per page, journal page views, preview opens, each preview page seen, preview closes, download clicks and download starts, plus Instagram, email, menu, card and button clicks. No names, emails or message text are ever sent. Visitors see a small consent note and can change their choice on the Privacy page. Google Signals and ad features are off.
 
-| Event | When | Main parameters |
-|---|---|---|
-| `page_view` | Every page (automatic) | |
-| `view_collection` | Explore page opens, or a filter is clicked | `filter_category`, `item_count` |
-| `view_item` | A journal page opens | `product_id`, `product_name`, `product_category`, `items` |
-| `showroom_select` | A journal is chosen on the homepage showroom | product params, `position` |
-| `demo_open` | The preview viewer opens | product params, `start_page`, `open_source` (cover, thumbnail, button, card, showroom) |
-| `download_click` | "Download free PDF" is pressed (opens the download panel) | product params |
-| `download_request` | "Start download" (the real file) is pressed | product params, `file_name` |
-| `instagram_click` | Any Instagram link is pressed | `link_location` (header, footer, home_grid…) |
-
-Demo and download events are deliberately separate, so you can see how many people preview, how many intend to download, and how many actually download.
-
-**Privacy:** no names, emails or message text are ever sent. The contact form only opens the visitor's own email app. Google Signals and ad personalisation are switched off.
-
-To test without GA4 set up, add `?debug_analytics=1` to any page address and open the browser console: each event is printed there.
+To check events in the browser, add `?debug_analytics=1` to any page address and open the console.
 
 ### Instagram links with UTM tags
 
@@ -217,4 +197,4 @@ Then visit `http://localhost:8000`.
 
 - All links are relative, so the site works at `username.github.io/good-things-around/` and also on a custom domain later.
 - The build step fills in the full site address for Google and social sharing, and creates `sitemap.xml`. Submit `https://nandinimat23.github.io/good-things-around/sitemap.xml` in [Google Search Console](https://search.google.com/search-console).
-- Fonts are stored in the repo (no Google Fonts requests), and there are no other outside dependencies apart from GA4 once you switch it on.
+- Fonts are stored in the repo (no Google Fonts requests), and there are no other outside dependencies apart from Google Analytics.

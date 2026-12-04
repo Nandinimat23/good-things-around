@@ -83,7 +83,7 @@
           <source media="(max-width: 700px)" srcset="assets/images/showroom/desk-tall-800.webp 800w, assets/images/showroom/desk-tall-1200.webp 1200w" sizes="100vw">
           <img class="sr-photo" src="assets/images/showroom/desk-wide-1600.webp" srcset="assets/images/showroom/desk-wide-1600.webp 1600w, assets/images/showroom/desk-wide-2560.webp 2560w" sizes="(max-width: 1280px) 100vw, 1280px" width="2560" height="1440" alt="An iPad on a sunny white desk with an Apple Pencil, a Good Things Around notebook, a cup of tea and a bundle of lavender">
         </picture>
-        <a class="sr-screen" href="explore.html" aria-label="Open the selected journal">
+        <a class="sr-screen" href="explore.html" aria-label="Open the selected journal" data-click-target="ipad_screen">
           <span class="sr-pages"></span>
           <span class="sr-glare" aria-hidden="true"></span>
         </a>
@@ -101,7 +101,7 @@
       <h3 class="sr-name">2027 journals</h3>
       <p class="sr-desc">Six planners, six different personalities.</p>
       <div class="btn-row">
-        <a class="btn btn-primary sr-view" href="explore.html">View journal</a>
+        <a class="btn btn-primary sr-view" href="explore.html" data-click-target="view_journal">View journal</a>
         <button type="button" class="btn btn-secondary sr-preview" data-preview-source="showroom"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/images/doodles.svg#eye"></use></svg> Preview pages</button>
       </div>
     </div>
@@ -223,7 +223,7 @@
     </div>
     <div class="footer-bottom">
       <p>&copy; <span data-year>2026</span> Good Things Around · Founder: Nandini</p>
-      <p>Made thoughtfully with love.</p>
+      <p><a href="privacy.html">Privacy &amp; analytics</a> · Made thoughtfully with love.</p>
     </div>
   </div>
 </footer>

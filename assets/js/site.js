@@ -51,7 +51,7 @@
     opts = opts || {};
     var url = productUrl(p);
     return (
-      '<article class="card mock" style="--accent:' + esc(p.accent || "#89977D") + '">' +
+      '<article class="card mock" data-journal-id="' + esc(p.id) + '" data-journal-name="' + esc(p.name) + '" style="--accent:' + esc(p.accent || "#89977D") + '">' +
         '<a class="mock-stage" href="' + url + '" tabindex="-1" aria-hidden="true">' +
           '<span class="mock-book"><img src="' + esc(p.cover) + '" alt="" loading="' + (opts.eager ? "eager" : "lazy") + '" width="760" height="1080"></span>' +
           '<span class="mock-shadow"></span>' +
@@ -63,7 +63,7 @@
           '<p class="card-desc">' + esc(p.shortDescription) + "</p>" +
           '<div class="card-actions">' +
             '<button type="button" class="btn btn-secondary btn-sm" data-preview-id="' + esc(p.id) + '" data-preview-source="card">' + icon("eye") + " Preview</button>" +
-            '<a class="btn btn-primary btn-sm" href="' + url + '">View details</a>' +
+            '<a class="btn btn-primary btn-sm" href="' + url + '" data-click-target="view_details">View details</a>' +
           "</div>" +
         "</div>" +
       "</article>"

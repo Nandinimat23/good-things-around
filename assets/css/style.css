@@ -593,3 +593,16 @@ dialog::backdrop { background: rgba(43, 47, 38, .78); backdrop-filter: blur(3px)
 }
 .collage .p-cutout .tape { display: none; }
 @media (max-width: 600px) { .logo { font-size: .98rem; } .logo small { font-size: .82rem; } }
+
+/* ---- Analytics choice bar + privacy page ---- */
+.consent-bar { position: fixed; left: 1rem; bottom: 1rem; z-index: 80; max-width: 380px; background: var(--paper); color: var(--olive); border-radius: 18px; padding: 1rem 1.1rem; box-shadow: var(--shadow-lift); border: 1px solid rgba(69, 75, 61, .12); font-size: .9rem; animation: consent-in .4s ease both; }
+.consent-bar p { margin: 0 0 .75rem; line-height: 1.5; }
+.consent-bar a { color: var(--terra-ink); }
+.consent-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+@keyframes consent-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (max-width: 600px) { .consent-bar { left: .5rem; right: .5rem; bottom: .5rem; max-width: none; } .consent-actions .btn { flex: 1; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .consent-bar { animation: none; } }
+.privacy { padding-bottom: 4rem; }
+.privacy h2 { font-size: 1.4rem; margin-top: 2rem; }
+.privacy ul { padding-left: 1.25rem; }
+.privacy code { font-size: .9em; background: var(--oat-deep); padding: .05em .35em; border-radius: 4px; }
