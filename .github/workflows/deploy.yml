@@ -1,9 +1,11 @@
+# Deploys the website to GitHub Pages every time you push to the main branch.
+# One-time setup: repo Settings → Pages → Build and deployment → Source: "GitHub Actions".
 name: Deploy website
 
 on:
   push:
     branches: [main]
-  workflow_dispatch:
+  workflow_dispatch: # lets you run it by hand from the Actions tab
 
 permissions:
   contents: read

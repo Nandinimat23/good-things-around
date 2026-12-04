@@ -9,11 +9,14 @@ window.GTA_CONFIG = {
   // Leave as "G-XXXXXXXXXX" to keep analytics switched off.
   ga4MeasurementId: "G-XXXXXXXXXX",
 
-  // Your Instagram handle without the @. Used for every Instagram link on the site.
-  instagramHandle: "goodthingsaround",
+  // The brand Instagram handle, without the @. Used for every brand Instagram link on the site.
+  instagramHandle: "goodthingsaround.co",
+
+  // Nandini's personal Instagram handle, without the @ (shown on About, Contact and in the footer).
+  personalInstagramHandle: "pm_on_move",
 
   // Public contact email. Leave empty ("") to hide the email option on the Contact page.
-  contactEmail: "",
+  contactEmail: "goodthingsaround.co@gmail.com",
 
   // Set to true to print analytics events in the browser console while testing.
   // You can also add ?debug_analytics=1 to any page URL.

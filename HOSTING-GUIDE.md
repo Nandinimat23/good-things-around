@@ -56,9 +56,8 @@ That's it, nothing else to fill in.
 
 ## After it's live
 
-- **Instagram handle:** the site uses `@goodthingsaround`. If yours is different, edit `assets/js/config.js` on GitHub (click the file → pencil icon), change `instagramHandle`, and commit.
+- **Instagram and email:** the site uses @goodthingsaround.co, your personal @pm_on_move and goodthingsaround.co@gmail.com. To change any of them, edit `assets/js/config.js` on GitHub (click the file → pencil icon) and commit.
 - **Google Analytics:** paste your Measurement ID into the same `config.js` file. Details in the README under "Set up Google Analytics 4".
-- **Contact email:** add it to `contactEmail` in `config.js` to show an email form on the Contact page.
 - **Every future change** (new journal, new image, edited text) publishes itself a minute after you commit. See the README for how to add journals.
 
 ## Troubleshooting

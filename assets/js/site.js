@@ -117,7 +117,8 @@
     var email = String(config.contactEmail || "").trim();
     document.querySelectorAll("[data-email-link]").forEach(function (a) {
       if (!email) { (a.closest("li") || a).hidden = true; return; }
-      a.href = "mailto:" + email;
+      var q = a.getAttribute("href") || ""; q = q.indexOf("?") >= 0 ? q.slice(q.indexOf("?")) : "";
+      a.href = "mailto:" + email + q;
       var t = a.querySelector("[data-email-text]"); if (t) t.textContent = email;
     });
     var year = document.querySelectorAll("[data-year]");
